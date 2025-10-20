@@ -1,0 +1,284 @@
+/* 깔끔한 에이전트 X 퍼즐 스타일 */
+.agent-x-puzzle {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.puzzle-container {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e9ecef;
+}
+
+.puzzle-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.puzzle-header h2 {
+    color: #2c3e50;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.puzzle-content {
+    color: #333333;
+}
+
+.story-text {
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.story-text p {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    color: #495057;
+}
+
+.quote {
+    background: #f8f9fa;
+    border-left: 4px solid #007bff;
+    padding: 15px 20px;
+    margin: 20px 0;
+    font-style: italic;
+    color: #007bff;
+    border-radius: 0 10px 10px 0;
+    font-weight: 500;
+}
+
+.story-text h3 {
+    color: #2c3e50;
+    font-size: 1.5rem;
+    margin: 25px 0 15px 0;
+    font-weight: 600;
+}
+
+.activity-log {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+    border: 1px solid #e9ecef;
+}
+
+.month-section {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #ffffff;
+    border-radius: 10px;
+    border-left: 4px solid #007bff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.month-section h4 {
+    color: #007bff;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.month-section p {
+    color: #495057;
+    font-size: 1rem;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.answer-section {
+    text-align: center;
+    margin: 40px 0;
+    padding: 30px;
+    background: #f8f9fa;
+    border-radius: 15px;
+    border: 2px solid #e9ecef;
+    position: relative;
+}
+
+.timer-container {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: #007bff;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 1rem;
+    box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+}
+
+.answer-section h3 {
+    color: #2c3e50;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.input-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+#agentCodeInput {
+    padding: 15px 20px;
+    font-size: 1.3rem;
+    border: 2px solid #ced4da;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #495057;
+    width: 200px;
+    text-align: center;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+#agentCodeInput:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+#agentCodeInput::placeholder {
+    color: #6c757d;
+}
+
+.input-container button {
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.input-container button:hover {
+    background: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.3);
+}
+
+.agent-message {
+    text-align: center;
+    margin: 20px 0;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.agent-message.success {
+    background: #d4edda;
+    border: 2px solid #28a745;
+    color: #155724;
+}
+
+.agent-message.error {
+    background: #f8d7da;
+    border: 2px solid #dc3545;
+    color: #721c24;
+}
+
+.agent-message.info {
+    background: #d1ecf1;
+    border: 2px solid #17a2b8;
+    color: #0c5460;
+}
+
+/* 초기화 버튼 스타일 */
+.reset-button-container {
+    text-align: center;
+    margin-top: 30px;
+    padding: 20px;
+}
+
+.reset-button {
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    background: linear-gradient(45deg, #28a745, #20c997);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.reset-button:hover {
+    background: linear-gradient(45deg, #218838, #1ea085);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+}
+
+.reset-button:active {
+    transform: translateY(0);
+}
+
+/* 반응형 디자인 */
+@media (max-width: 768px) {
+    .agent-x-puzzle {
+        padding: 15px;
+    }
+    
+    .puzzle-container {
+        padding: 25px;
+    }
+    
+    .puzzle-header h2 {
+        font-size: 2rem;
+    }
+    
+    .input-container {
+        flex-direction: column;
+    }
+    
+    #agentCodeInput {
+        width: 100%;
+        max-width: 250px;
+    }
+    
+    .input-container button {
+        width: 100%;
+        max-width: 250px;
+    }
+    
+    .story-text p {
+        font-size: 1rem;
+    }
+    
+    .month-section {
+        padding: 12px;
+    }
+    
+    .month-section h4 {
+        font-size: 1.2rem;
+    }
+    
+    .month-section p {
+        font-size: 0.95rem;
+    }
+    
+    .reset-button {
+        width: 100%;
+        max-width: 300px;
+        padding: 12px 25px;
+        font-size: 1.1rem;
+    }
+}

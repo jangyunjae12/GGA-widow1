@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>방탈출 게임</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="kakao-theme.css">
+    <link rel="stylesheet" href="agent-x.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="room">
+            <h1 class="title">방탈출 게임</h1>
+            <div class="instruction">
+                <p>🔍 주변 물건을 이용해 답을 찾아라!</p>
+            </div>
+            
+            <div class="room-items">
+                <div class="item" id="calendar" onclick="examineItem('calendar')">
+                    📅 달력
+                </div>
+                <div class="item" id="mystery" onclick="examineItem('mystery')">
+                    ❓ ???
+                </div>
+            </div>
+            
+            <div class="answer-section">
+                <div class="timer-container">
+                    <div class="timer" id="timer">00:00</div>
+                </div>
+                <h3>답을 입력하세요:</h3>
+                <input type="text" id="answerInput" placeholder="숫자를 입력하세요" maxlength="4">
+                <button onclick="checkAnswer()">확인</button>
+            </div>
+            
+            <div class="message" id="message"></div>
+            
+            <div class="hints" id="hints">
+                <h4>단서들:</h4>
+                <ul id="hintList">
+                    <li>주변을 둘러보세요...</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="next-puzzle" id="nextPuzzle" style="display: none;">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <div class="chat-title">시스템 모니터링</div>
+                    <div class="chat-status">UNIT 7</div>
+                </div>
+                
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message system-message">
+                        <div class="message-time">14:23:15</div>
+                        <div class="message-content">
+                            <div class="system-header">긴급 시스템 로그 - UNIT 7</div>
+                        </div>
+                    </div>
+                    
+                    <div class="message error-message priority-2">
+                        <div class="message-time">14:23:16</div>
+                        <div class="message-content">
+                            <div class="error-header">오류 우선순위 2</div>
+                            <div class="error-detail">항법 모듈 : 현재 상태 이상 없음 정상 작동 중</div>
+                        </div>
+                    </div>
+                    
+                    <div class="message error-message priority-4">
+                        <div class="message-time">14:23:17</div>
+                        <div class="message-content">
+                            <div class="error-header">오류 우선순위 4</div>
+                            <div class="error-detail">전원 코어 : 금일 정비 작업 완료 배터리 98%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="message error-message priority-1">
+                        <div class="message-time">14:23:18</div>
+                        <div class="message-content">
+                            <div class="error-header">오류 우선순위 1</div>
+                            <div class="error-detail">통신모듈 : 장애물 구역 진입 경로 재탐색 요청</div>
+                        </div>
+                    </div>
+                    
+                    <div class="message error-message priority-3">
+                        <div class="message-time">14:23:19</div>
+                        <div class="message-content">
+                            <div class="error-header">오류 우선순위 3</div>
+                            <div class="error-detail">엔터테인먼트 모듈 : 오류 발생 시스템 코드 505</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-input-section">
+                    <div class="timer-container">
+                        <div class="timer" id="systemTimer">00:00</div>
+                    </div>
+                    <div class="input-hint">시스템 코드를 입력하세요:</div>
+                    <div class="chat-input-container">
+                        <input type="text" id="systemCodeInput" placeholder="시스템 코드 입력" maxlength="4">
+                        <button onclick="checkSystemCode()">전송</button>
+                    </div>
+                </div>
+                
+                <div class="system-message" id="systemMessage"></div>
+            </div>
+        </div>
+        
+        <div class="agent-x-puzzle" id="agentXPuzzle" style="display: none;">
+            <div class="puzzle-container">
+                <div class="puzzle-header">
+                    <h2>🔍 에이전트 X의 마지막 단서</h2>
+                </div>
+                
+                <div class="puzzle-content">
+                    <div class="story-text">
+                        <p>자취를 감춘 최정예 요원 '에이전트 X'. 그가 남긴 마지막 단서는 그의 활동 기록이 담긴 낡은 달력뿐이다. 달력에 표시된 그의 특별 활동일을 따라가면, 비상 연락 시스템을 가동할 수 있는 4자리 비밀 코드를 찾을 수 있다.</p>
+                        
+                        <div class="quote">
+                            "나의 행적을 쫓는 자, 코드를 얻게 될 것이다."
+                        </div>
+                        
+                        <h3>[2025년 상반기 활동 기록]</h3>
+                        
+                        <div class="activity-log">
+                            <div class="month-section">
+                                <h4>1월</h4>
+                                <p>매주 수요일은 정기 접선일이다</p>
+                            </div>
+                            
+                            <div class="month-section">
+                                <h4>2월</h4>
+                                <p>첫째 주 평일(3일~7일) 내내 잠복했으며, 이후 매주 목요일에 추가 동향을 보고했다.</p>
+                            </div>
+                            
+                            <div class="month-section">
+                                <h4>3월</h4>
+                                <p>3일, 4일, 5일에 걸쳐 결정적 증거를 확보했다. 그 다음 주 수요일 12일 그 다음주에 17,18,19일 분석을 마친 뒤, 마지막 주 평일(24일~26일) 동안 최종 작전을 실행했다.</p>
+                            </div>
+                            
+                            <div class="month-section">
+                                <h4>4월</h4>
+                                <p>6~8일 휴식, 13~15 휴식 20~22 휴식</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="answer-section">
+                        <div class="timer-container">
+                            <div class="timer" id="agentTimer">00:00</div>
+                        </div>
+                        <h3>비밀 코드를 입력하세요:</h3>
+                        <div class="input-container">
+                            <input type="text" id="agentCodeInput" placeholder="4자리 코드 입력" maxlength="4">
+                            <button onclick="checkAgentCode()">확인</button>
+                        </div>
+                    </div>
+                    
+                    <div class="agent-message" id="agentMessage"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
